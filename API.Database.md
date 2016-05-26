@@ -2,6 +2,7 @@
 
 ## Change Log
 
+* 2016-05-26 15:10 `clearAllInstruction` 更名为 `clearAll`
 * 2016-05-26 15:04 `makeTrade` 加上 `price` 参数
 
 ## 基本用法
@@ -92,8 +93,8 @@ db.getAllInstructions().then((insts) => {
 
 ## 杂项 API
 
-### `clearAllInstructions()`
+### `clearAll()`
 
- * 清除所有指令
+ * 清除所有指令和所有股票操作
  * 无参数
  * Promised Value 无
