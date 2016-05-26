@@ -2,6 +2,7 @@
 
 ## Change Log
 
+* 2016-05-26 15:17 去掉所有“已成交”的条件
 * 2016-05-26 15:10 `clearAllInstruction` 更名为 `clearAll`
 * 2016-05-26 15:04 `makeTrade` 加上 `price` 参数
 
@@ -35,20 +36,20 @@ db.getAllInstructions().then((insts) => {
 
 ### `getAllInstructions()`
 
- * 请求所有（未完成的）指令
+ * 请求所有指令
  * 无参数
  * Promsied Value `[ <Instructions> ]`
 
 ### `getAllBuyingInstructions(stock)`
 
- * 请求所有对股票 stock 的（未完成的）买指令
+ * 请求所有对股票 stock 的买指令
  * @param stock 整数，股票 ID
  * Promised Value `[ <Instructions> ]`
  * 按价格从高到低排序
 
 ### `getAllSellingInstructions(stock)`
 
- * 请求所有对股票 stock 的（未完成的）卖指令
+ * 请求所有对股票 stock 的卖指令
  * @param stock 整数，股票 ID
  * Promised Value `[ <Instructions> ]`
  * 按价格从低到高排序
