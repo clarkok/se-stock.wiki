@@ -2,6 +2,7 @@
 
 ## Change Log
 
+* 2016-05-26 19:14 修改 `Instruction` 结构
 * 2016-05-26 16:06 加上 `cancelInstruction`
 * 2016-05-26 15:39 加上 `queryAllOperations`
 * 2016-05-26 15:17 去掉所有“已成交”的条件
@@ -25,12 +26,14 @@ db.getAllInstructions().then((insts) => {
 
 ```
 {
-    id 			: 整数，指令 ID，唯一标示这条指令
-    owner 		: 整数，指令发起者的 UserID
-    price 		: 浮点数，保证两位精度，交易价格
-    amount		: 整数，交易股票数量，当这一项为 0 时，该指令被视为交易完成
-    is_buying	: 整数，1 为买指令，0 为卖指令
-    time		: Date 对象，指令被提交的时间
+    id 				: 整数，指令 ID，唯一标示这条指令
+    owner 			: 整数，指令发起者的 UserID
+    price 			: 浮点数，保证两位精度，交易价格
+    amount			: 整数，交易中还需要的股票数量，当这一项为 0 时，该指令被视为交易完成
+    original		: 整数，交易股票数量
+    is_buying		: 整数，1 为买指令，0 为卖指令
+    is_cancelled	: 整数，1 为已经被撤销，0 为没有被撤销
+    time			: Date 对象，指令被提交的时间
 }
 ```
 
