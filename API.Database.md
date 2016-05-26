@@ -1,15 +1,5 @@
 # Database API
 
-## Change Log
-
-* 2016-05-26 20:08 股票 ID 修改成字符串
-* 2016-05-26 19:14 修改 `Instruction` 结构
-* 2016-05-26 16:06 加上 `cancelInstruction`
-* 2016-05-26 15:39 加上 `queryAllOperations`
-* 2016-05-26 15:17 去掉所有“已成交”的条件
-* 2016-05-26 15:10 `clearAllInstruction` 更名为 `clearAll`
-* 2016-05-26 15:04 `makeTrade` 加上 `price` 参数
-
 ## 基本用法
 
 ```JavaScript
@@ -91,6 +81,24 @@ db.getAllInstructions().then((insts) => {
  * Reject condition
  	* 该股票没有任何交易
  	* 股票 ID 不存在
+
+### `queryMaxMin(stock)`
+
+ * 根据股票 ID 查询当天交易的最高价和最低价
+ * @param stock 字符串，股票代码
+ * Promised Value `{ max: <Highest price>, min: <Lowest price> }`
+
+### `queryTotalAmount(stock)`
+
+ * 根据股票 ID 查询当天总计交易量
+ * @param stock 字符串，股票代码
+ * Promised Value `<Total Mount>`
+
+### `queryAllOperationStocks()`
+
+ * 查询所有数据库中被操作过的股票
+ * 无参数
+ * Promised Value `[ stock... ]`
 
 ## 提交指令类 API
 
