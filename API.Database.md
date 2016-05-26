@@ -32,6 +32,20 @@ db.getAllInstructions().then((insts) => {
 }
 ```
 
+## `Operation` 结构
+
+```
+{
+    id			: 整数，交易 ID，唯一标示这个
+    time		: Date 对象，交易发生的时间
+    buying_id	: 整数，买指令的 ID
+    selling_id	: 整数，卖指令的 ID
+    amount		: 整数，交易股票的数量
+    price 		: 浮点数，交易股票的价格
+    stock 		: 整数，交易的股票 ID
+}
+```
+
 ## 查询类 API
 
 ### `getAllInstructions()`
@@ -59,6 +73,17 @@ db.getAllInstructions().then((insts) => {
  * 根据 ID 请求一条指令
  * @param id 要请求的指令 ID
  * Promised Value `<Instruction>`
+ * Reject condition
+ 	* 股票 ID 不存在
+
+### `queryLastOperation(stock)`
+
+ * 根据股票 ID 查询最近一次交易
+ * @param stock 要请求的股票 ID
+ * Promised Value `<Operation>`
+ * Reject condition
+ 	* 该股票没有任何交易
+ 	* 股票 ID 不存在
 
 ## 提交指令类 API
 
