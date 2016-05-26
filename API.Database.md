@@ -2,6 +2,7 @@
 
 ## Change Log
 
+* 2016-05-26 20:08 股票 ID 修改成字符串
 * 2016-05-26 19:14 修改 `Instruction` 结构
 * 2016-05-26 16:06 加上 `cancelInstruction`
 * 2016-05-26 15:39 加上 `queryAllOperations`
@@ -28,6 +29,7 @@ db.getAllInstructions().then((insts) => {
 {
     id 				: 整数，指令 ID，唯一标示这条指令
     owner 			: 整数，指令发起者的 UserID
+    stock			: 字符串，股票代码
     price 			: 浮点数，保证两位精度，交易价格
     amount			: 整数，交易中还需要的股票数量，当这一项为 0 时，该指令被视为交易完成
     original		: 整数，交易股票数量
@@ -47,7 +49,7 @@ db.getAllInstructions().then((insts) => {
     selling_id	: 整数，卖指令的 ID
     amount		: 整数，交易股票的数量
     price 		: 浮点数，交易股票的价格
-    stock 		: 整数，交易的股票 ID
+    stock 		: 字符串，股票代码
 }
 ```
 
@@ -62,14 +64,14 @@ db.getAllInstructions().then((insts) => {
 ### `getAllBuyingInstructions(stock)`
 
  * 请求所有对股票 stock 的买指令
- * @param stock 整数，股票 ID
+ * @param stock 字符串，股票代码
  * Promised Value `[ <Instructions> ]`
  * 按价格从高到低排序
 
 ### `getAllSellingInstructions(stock)`
 
  * 请求所有对股票 stock 的卖指令
- * @param stock 整数，股票 ID
+ * @param stock 字符串，股票代码
  * Promised Value `[ <Instructions> ]`
  * 按价格从低到高排序
 
@@ -84,7 +86,7 @@ db.getAllInstructions().then((insts) => {
 ### `queryLastOperation(stock)`
 
  * 根据股票 ID 查询最近一次交易
- * @param stock 要请求的股票 ID
+ * @param stock 字符串，股票代码
  * Promised Value `<Operation>`
  * Reject condition
  	* 该股票没有任何交易
@@ -96,7 +98,7 @@ db.getAllInstructions().then((insts) => {
 
  * 提交一条买指令
  * @param owner 整数，指令提交的 User ID
- * @param stock 整数，股票 ID
+ * @param stock 字符串，股票代码
  * @param price 浮点数，指令中的价格，仅会保留两位小数，四舍五入
  * @param amount 整数，指令中的数量
  * Promised Value `stock_id` 被提交的指令 ID
@@ -105,7 +107,7 @@ db.getAllInstructions().then((insts) => {
 
  * 提交一条卖指令
  * @param owner 整数，指令提交的 User ID
- * @param stock 整数，股票 ID
+ * @param stock 字符串，股票代码
  * @param price 浮点数，指令中的价格，仅会保留两位小数，四舍五入
  * @param amount 整数，指令中的数量
  * Promised Value `stock_id` 被提交的指令 ID
