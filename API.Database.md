@@ -2,6 +2,7 @@
 
 ## Change Log
 
+* 2016-05-26 16:06 加上 `cancelInstruction`
 * 2016-05-26 15:39 加上 `queryAllOperations`
 * 2016-05-26 15:17 去掉所有“已成交”的条件
 * 2016-05-26 15:10 `clearAllInstruction` 更名为 `clearAll`
@@ -106,7 +107,7 @@ db.getAllInstructions().then((insts) => {
  * @param amount 整数，指令中的数量
  * Promised Value `stock_id` 被提交的指令 ID
 
-## 交易类指令 API
+## 指令操作 API
 
 ### `makeTrade(buying_id, selling_id, amount, price)`
 
@@ -117,6 +118,15 @@ db.getAllInstructions().then((insts) => {
  * @param price 浮点数，交易价格
  * Promised Value 无
  * 会进行条件判断，若不满足条件，会抛出相应异常
+
+### `cancelInstruction(id)`
+
+ * 取消一条指令
+ * @param id 整数，指令 ID
+ * Promised Value 无
+ * Reject Condition
+ 	* 指令已经被执行
+ 	* 指令不存在
 
 ## 杂项 API
 
