@@ -2,6 +2,7 @@
 
 ## Change Log
 
+* 2016-05-26 15:39 加上 `queryAllOperations`
 * 2016-05-26 15:17 去掉所有“已成交”的条件
 * 2016-05-26 15:10 `clearAllInstruction` 更名为 `clearAll`
 * 2016-05-26 15:04 `makeTrade` 加上 `price` 参数
