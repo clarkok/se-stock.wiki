@@ -1,5 +1,9 @@
 # Database API
 
+## Change Log
+
+* 2016-05-26 15:04 `makeTrade` 加上 `price` 参数
+
 ## 基本用法
 
 ```JavaScript
@@ -76,12 +80,13 @@ db.getAllInstructions().then((insts) => {
 
 ## 交易类指令 API
 
-### `makeTrade(buying_id, selling_id, amount)`
+### `makeTrade(buying_id, selling_id, amount, price)`
 
  * 在一个事务中完成股票交易
  * @param buying_id 整数，买指令的 ID
  * @param selling_id 整数，卖指令的 ID
  * @param amount 整数，交易的股票数量
+ * @param price 浮点数，交易价格
  * Promised Value 无
  * 会进行条件判断，若不满足条件，会抛出相应异常
 
