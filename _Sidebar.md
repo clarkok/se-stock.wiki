@@ -1,6 +1,6 @@
 所有函数名均按文档中的定义命名
 
-Account module----账户处理模块：
+账户处理模块：
 checkMomey(token):
 查看用户余额：传入token，返回用户余额或错误信息查看用户余额：传入token，返回用户余额或错误信息
  
@@ -34,7 +34,7 @@ increaseBond(token,code,amount):
   
   
   
-Data module-----数据服务模块：
+数据服务模块：
 queryCancellable(id)：
 根据指令id查询是否可取消，返回true或false
   
