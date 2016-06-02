@@ -46,6 +46,10 @@ increaseBond(token,code,amount):
   
   
 data module------数据服务模块：
+queryStockCode(id)：
+根据指令id，返回股票code
+
+
 queryCancellable(id)：
 根据指令id查询是否可取消，返回true或false
   
