@@ -100,6 +100,12 @@ db.getAllInstructions().then((insts) => {
  * 无参数
  * Promised Value `[ stock... ]`
 
+### `getClosingPrice(stock)`
+
+ * 根据股票 ID 查询上一次收盘价
+ * @param stock 字符串，股票代码
+ * Promised Value `<price>`
+
 ## 提交指令类 API
 
 ### `commitBuyingInstruction(owner, stock, price, amount)`
@@ -142,6 +148,13 @@ db.getAllInstructions().then((insts) => {
  	* 指令不存在
 
 ## 杂项 API
+
+### `storeClosingPrice(stock, price)`
+
+ * 储存收盘价
+ * @param stock 字符串，股票代码
+ * @param price 浮点数，要储存的交易价格
+ * Promised Value 无
 
 ### `clearAll()`
 
